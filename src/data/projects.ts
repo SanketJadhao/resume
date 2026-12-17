@@ -6,10 +6,14 @@ export interface Screenshot {
 export interface Project {
   title: string;
   category: string;
+  /** The course it was made for, shown under the title */
+  course?: string;
   year: string;
   tags: string[];
   descriptionPoints: string[];
   link?: string;
+  /** Where people can use it; shows a button and a "Now live" badge */
+  live?: { url: string; label: string };
   screenshots?: Screenshot[];
   /** Looping 3D render shown on the card, from public/videos/projects/<render>.mp4 */
   render?: string;
@@ -22,6 +26,10 @@ export const projects: Project[] = [
     category: "Personal Project",
     year: "2026",
     tags: ["Flutter", "Dart", "SQLite FTS5", "YouTube IFrame API"],
+    live: {
+      url: "https://play.google.com/store/apps/details?id=com.jadhavfamily.santra_farming&hl=en_US",
+      label: "Get It on Google Play",
+    },
     descriptionPoints: [
       "Built a free, fully offline Marathi-language farming guide app for orange (santra) growers in Vidarbha, Maharashtra, published to Google Play.",
       "Authored from an agricultural reference and reviewed/corrected across multiple passes by my father, an orange farmer, covering cultivation, irrigation, fertilizer scheduling, and a 20+ entry pest/disease field guide.",
@@ -66,10 +74,12 @@ export const projects: Project[] = [
   },
   {
     title: "Research Collaboration Dashboard",
+    course: "Master's coursework at the University of Florida: CEN 5035 – Software Engineering",
     render: "browser",
     category: "University Project",
     year: "2025",
     tags: ["Angular", "Golang", "JWT", "RESTful APIs", "HTML/CSS"],
+    live: { url: "https://researchcolab.netlify.app", label: "Visit The Grid" },
     descriptionPoints: [
       "Architected a responsive Angular front-end for 100+ researchers enabling registration, profile management, and project collaboration features.",
       "Implemented JWT-based auth via Angular HTTP interceptors and session storage; designed a dynamic dashboard displaying 50+ concurrent project listings from a Go backend.",

@@ -53,6 +53,18 @@ export default function ProjectsSection() {
                     {project.category}
                     {project.year ? ` · ${project.year}` : ""}
                   </p>
+                  {project.live && (
+                    // Also a link: on short phones the next card can cover the button below.
+                    <a
+                      href={project.live.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.title} is now live: ${project.live.label}`}
+                      className="inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full bg-white text-black hover:bg-[var(--gray-200)] transition-colors duration-200 shrink-0">
+                      <span className="size-2 rounded-full bg-[var(--emerald-600)]" />
+                      Now live
+                    </a>
+                  )}
                   {project.link && (
                     <a
                       href={project.link}
@@ -78,18 +90,21 @@ export default function ProjectsSection() {
                 </div>
                 {project.render && (
                   // Screen blending drops the render's black background onto the card colour.
-                  <div className="relative h-56 -mx-4 flex items-center justify-center">
+                  <div className="relative h-36 md:h-56 -mx-4 flex items-center justify-center">
                     <LoopVideo
                       src={`/videos/projects/${project.render}.mp4`}
                       className="h-full aspect-square object-contain mix-blend-screen"
                     />
                   </div>
                 )}
-                <h3 className={`relative text-3xl font-medium leading-tight mb-4 ${project.render ? "mt-2" : "mt-10"}`}>
+                <h3 className={`relative text-3xl font-medium leading-tight ${project.course ? "mb-2" : "mb-4"} ${project.render ? "mt-2" : "mt-10"}`}>
                   {project.title}
                 </h3>
+                {project.course && (
+                  <p className="relative text-sm font-medium text-white/90 mb-3 md:mb-4">{project.course}</p>
+                )}
                 {project.descriptionPoints && (
-                  <ul className="relative list-disc list-outside space-y-2 text-sm text-white/75 pl-5 mb-5">
+                  <ul className="relative list-disc list-outside space-y-2 text-sm text-white/75 pl-5 mb-3 md:mb-5">
                     {project.descriptionPoints.map((point, j) => (
                       // Phones show just the first point so each stacked card fits on screen.
                       <li key={point} className={j > 0 ? "max-md:hidden" : undefined}>
@@ -106,6 +121,18 @@ export default function ProjectsSection() {
                       {tagText}
                     </span>
                   ))}
+                  {project.live && (
+                    <div className="mt-3">
+                      <a
+                        href={project.live.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-white text-black hover:bg-[var(--gray-200)] transition-colors duration-200">
+                        {project.live.label}
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  )}
                   {project.screenshots && (
                     <div className="mt-3">
                       <ScreenshotGallery screenshots={project.screenshots} />
